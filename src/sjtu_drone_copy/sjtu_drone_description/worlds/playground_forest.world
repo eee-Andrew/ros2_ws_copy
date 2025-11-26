@@ -1,0 +1,1561 @@
+<sdf version='1.7'>
+  <world name='default'>
+    <!-- Lighting -->
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+
+    <!-- Physics -->
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.5 0.4 1</ambient>
+      <background>0.6 0.8 0.6 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <!-- Base ground plane (neutral); we overlay a grass arena matching wall bounds -->
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+
+    <!-- Grass arena patch exactly matching inner wall area (80x80) -->
+    <model name='grass_arena'>
+      <static>1</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>80 80 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>80 80 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grass</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Arena walls: larger square (80 x 80 m) placed further from center -->
+    <model name='4Walls'>
+      <static>1</static>
+      <!-- South wall -->
+      <link name='Wall_17'>
+        <collision name='Wall_17_Collision'>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 1.5 0 -0 0</pose>
+        </collision>
+        <visual name='Wall_17_Visual'>
+          <pose>0 0 1.5 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <pose>0 -40 0 0 -0 0</pose>
+      </link>
+
+      <!-- East wall -->
+      <link name='Wall_19'>
+        <collision name='Wall_19_Collision'>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 1.5 0 -0 0</pose>
+        </collision>
+        <visual name='Wall_19_Visual'>
+          <pose>0 0 1.5 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <pose>40 0 0 0 -0 1.5708</pose>
+      </link>
+
+      <!-- North wall -->
+      <link name='Wall_21'>
+        <collision name='Wall_21_Collision'>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 1.5 0 -0 0</pose>
+        </collision>
+        <visual name='Wall_21_Visual'>
+          <pose>0 0 1.5 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <pose>0 40 0 0 -0 3.14159</pose>
+      </link>
+
+      <!-- West wall -->
+      <link name='Wall_22'>
+        <collision name='Wall_22_Collision'>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 1.5 0 -0 0</pose>
+        </collision>
+        <visual name='Wall_22_Visual'>
+          <pose>0 0 1.5 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>80 0.15 3.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <pose>-40 0 0 0 -0 -1.5708</pose>
+      </link>
+    </model>
+
+    <!-- Simple procedural trees (collision on trunk) -->
+    <!-- Positions distributed near the perimeter to keep a free central space -->
+    <model name='tree_0'>
+      <static>1</static>
+      <pose>-30 -30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_1'>
+      <static>1</static>
+      <pose>-30 0 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_2'>
+      <static>1</static>
+      <pose>-30 30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_3'>
+      <static>1</static>
+      <pose>0 -30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_4'>
+      <static>1</static>
+      <pose>0 30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_5'>
+      <static>1</static>
+      <pose>30 -30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_6'>
+      <static>1</static>
+      <pose>30 0 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_7'>
+      <static>1</static>
+      <pose>30 30 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_8'>
+      <static>1</static>
+      <pose>-35 15 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_9'>
+      <static>1</static>
+      <pose>35 -15 0 0 0 0</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <pose>0 0 1.5 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.12</radius>
+              <length>3.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.2 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.15 1</diffuse>
+          </material>
+          <pose>0 0 1.5 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry>
+            <sphere>
+              <radius>0.8</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.5 0.1 1</ambient>
+            <diffuse>0.1 0.6 0.1 1</diffuse>
+          </material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Additional varied trees (sizes, canopy types, and orientations) -->
+    <model name='tree_10'>
+      <static>1</static>
+      <pose>-34 -12 0 0 0 0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.10</radius><length>3.5</length></cylinder></geometry>
+          <pose>0 0 1.75 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.10</radius><length>3.5</length></cylinder></geometry>
+          <material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material>
+          <pose>0 0 1.75 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.2</radius></sphere></geometry>
+          <material><ambient>0.08 0.45 0.08 1</ambient><diffuse>0.12 0.65 0.12 1</diffuse></material>
+          <pose>0 0 3.0 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_11'>
+      <static>1</static>
+      <pose>-32 8 0 0 0 -0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry>
+          <pose>0 0 1.4 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry>
+          <material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.38 0.26 0.16 1</diffuse></material>
+          <pose>0 0 1.4 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>0.9</radius></sphere></geometry>
+          <material><ambient>0.10 0.50 0.10 1</ambient><diffuse>0.10 0.60 0.10 1</diffuse></material>
+          <pose>0 0 2.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_12'>
+      <static>1</static>
+      <pose>-30 26 0 0 0 1.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.14</radius><length>4.0</length></cylinder></geometry>
+          <pose>0 0 2.0 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.14</radius><length>4.0</length></cylinder></geometry>
+          <material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.40 0.24 0.14 1</diffuse></material>
+          <pose>0 0 2.0 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.4</radius></sphere></geometry>
+          <material><ambient>0.07 0.40 0.07 1</ambient><diffuse>0.10 0.55 0.10 1</diffuse></material>
+          <pose>0 0 3.4 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_13'>
+      <static>1</static>
+      <pose>-6 34 0 0 0 0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.12</radius><length>3.2</length></cylinder></geometry>
+          <pose>0 0 1.6 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.12</radius><length>3.2</length></cylinder></geometry>
+          <material><ambient>0.33 0.23 0.14 1</ambient><diffuse>0.43 0.30 0.18 1</diffuse></material>
+          <pose>0 0 1.6 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.0</radius></sphere></geometry>
+          <material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material>
+          <pose>0 0 3.0 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_14'>
+      <static>1</static>
+      <pose>12 33 0 0 0 -0.9</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.10</radius><length>2.7</length></cylinder></geometry>
+          <pose>0 0 1.35 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.10</radius><length>2.7</length></cylinder></geometry>
+          <material><ambient>0.31 0.20 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material>
+          <pose>0 0 1.35 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>0.8</radius></sphere></geometry>
+          <material><ambient>0.10 0.50 0.10 1</ambient><diffuse>0.13 0.65 0.13 1</diffuse></material>
+          <pose>0 0 2.7 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_15'>
+      <static>1</static>
+      <pose>28 28 0 0 0 0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.18</radius><length>4.5</length></cylinder></geometry>
+          <pose>0 0 2.25 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.18</radius><length>4.5</length></cylinder></geometry>
+          <material><ambient>0.26 0.17 0.10 1</ambient><diffuse>0.36 0.24 0.15 1</diffuse></material>
+          <pose>0 0 2.25 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.6</radius></sphere></geometry>
+          <material><ambient>0.06 0.38 0.06 1</ambient><diffuse>0.10 0.52 0.10 1</diffuse></material>
+          <pose>0 0 4.0 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Cone-canopy conifers -->
+    <model name='tree_cone_0'>
+      <static>1</static>
+      <pose>-26 -32 0 0 0 0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.10</radius><length>3.3</length></cylinder></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.10</radius><length>3.3</length></cylinder></geometry>
+          <material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.38 0.26 0.16 1</diffuse></material>
+          <pose>0 0 1.65 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.0</radius></sphere></geometry>
+          <material><ambient>0.05 0.40 0.08 1</ambient><diffuse>0.08 0.55 0.12 1</diffuse></material>
+          <pose>0 0 3.2 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_cone_1'>
+      <static>1</static>
+      <pose>-34 14 0 0 0 -0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry>
+          <pose>0 0 1.9 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry>
+          <material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material>
+          <pose>0 0 1.9 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.2</radius></sphere></geometry>
+          <material><ambient>0.06 0.42 0.10 1</ambient><diffuse>0.10 0.56 0.14 1</diffuse></material>
+          <pose>0 0 3.6 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_cone_2'>
+      <static>1</static>
+      <pose>10 36 0 0 0 -0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry>
+          <pose>0 0 1.7 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry>
+          <material><ambient>0.30 0.21 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material>
+          <pose>0 0 1.7 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.1</radius></sphere></geometry>
+          <material><ambient>0.06 0.42 0.10 1</ambient><diffuse>0.10 0.56 0.14 1</diffuse></material>
+          <pose>0 0 3.2 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <model name='tree_cone_3'>
+      <static>1</static>
+      <pose>8 -36 0 0 0 0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'>
+          <geometry><cylinder><radius>0.10</radius><length>3.3</length></cylinder></geometry>
+          <pose>0 0 1.65 0 0 0</pose>
+        </collision>
+        <visual name='trunk_visual'>
+          <geometry><cylinder><radius>0.10</radius><length>3.3</length></cylinder></geometry>
+          <material><ambient>0.31 0.20 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material>
+          <pose>0 0 1.65 0 0 0</pose>
+        </visual>
+        <visual name='canopy_visual'>
+          <geometry><sphere><radius>1.0</radius></sphere></geometry>
+          <material><ambient>0.06 0.42 0.10 1</ambient><diffuse>0.10 0.56 0.14 1</diffuse></material>
+          <pose>0 0 3.2 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Extra trees: 30 more with trunk colliders, scattered near perimeter -->
+    <!-- Ring/grid distribution to keep center (~|x|,|y|<18) relatively open -->
+    <!-- Sizes vary slightly for realism -->
+    <model name='tree_extra_0'>
+      <static>1</static>
+      <pose>-36 -36 0 0 0 0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><pose>0 0 1.8 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.8 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.3</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.5 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_1'>
+      <static>1</static>
+      <pose>-36 -28 0 0 0 -0.5</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.9 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_2'>
+      <static>1</static>
+      <pose>-36 -20 0 0 0 0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_3'>
+      <static>1</static>
+      <pose>-36 -12 0 0 0 -0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_4'>
+      <static>1</static>
+      <pose>-36 -4 0 0 0 0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><pose>0 0 1.9 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.9 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.3</radius></sphere></geometry><material><ambient>0.07 0.42 0.07 1</ambient><diffuse>0.10 0.55 0.10 1</diffuse></material><pose>0 0 3.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_5'>
+      <static>1</static>
+      <pose>-36 8 0 0 0 -0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_6'>
+      <static>1</static>
+      <pose>-36 16 0 0 0 0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_7'>
+      <static>1</static>
+      <pose>-36 24 0 0 0 0.1</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_8'>
+      <static>1</static>
+      <pose>-36 32 0 0 0 -0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_9'>
+      <static>1</static>
+      <pose>-28 -36 0 0 0 0.9</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.1 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_10'>
+      <static>1</static>
+      <pose>-20 -36 0 0 0 -0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.12</radius><length>4.0</length></cylinder></geometry><pose>0 0 2.0 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.12</radius><length>4.0</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 2.0 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.4</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 3.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_11'>
+      <static>1</static>
+      <pose>-12 -36 0 0 0 0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_12'>
+      <static>1</static>
+      <pose>-4 -36 0 0 0 -0.1</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.1 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_13'>
+      <static>1</static>
+      <pose>8 -36 0 0 0 0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_14'>
+      <static>1</static>
+      <pose>16 -36 0 0 0 -0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.3 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_15'>
+      <static>1</static>
+      <pose>24 -36 0 0 0 0.1</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_16'>
+      <static>1</static>
+      <pose>32 -36 0 0 0 -0.9</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><pose>0 0 1.9 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.9 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.3</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_17'>
+      <static>1</static>
+      <pose>36 -36 0 0 0 0.5</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_18'>
+      <static>1</static>
+      <pose>36 -28 0 0 0 -0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.3 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_19'>
+      <static>1</static>
+      <pose>36 -20 0 0 0 0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_20'>
+      <static>1</static>
+      <pose>36 -12 0 0 0 -0.5</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><pose>0 0 1.8 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.8 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.5 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_21'>
+      <static>1</static>
+      <pose>36 -4 0 0 0 0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 2.9 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_22'>
+      <static>1</static>
+      <pose>36 8 0 0 0 -0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><pose>0 0 1.9 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.12</radius><length>3.8</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.9 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.3</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 3.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_23'>
+      <static>1</static>
+      <pose>36 16 0 0 0 0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_24'>
+      <static>1</static>
+      <pose>36 24 0 0 0 -0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.7 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_25'>
+      <static>1</static>
+      <pose>36 32 0 0 0 0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><pose>0 0 1.8 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><material><ambient>0.30 0.20 0.12 1</ambient><diffuse>0.40 0.28 0.16 1</diffuse></material><pose>0 0 1.8 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.5 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_26'>
+      <static>1</static>
+      <pose>28 36 0 0 0 -0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_27'>
+      <static>1</static>
+      <pose>20 36 0 0 0 0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_28'>
+      <static>1</static>
+      <pose>12 36 0 0 0 -0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.3 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_extra_29'>
+      <static>1</static>
+      <pose>4 36 0 0 0 0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+
+    <!-- Interior trees distributed across the map, avoiding center spawn area -->
+    <!-- Keep |x|<8 and |y|<8 free; positions span roughly 10..30m radius -->
+    <model name='tree_inner_0'>
+      <static>1</static>
+      <pose>-24 -12 0 0 0 0.3</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_1'>
+      <static>1</static>
+      <pose>-18 -6 0 0 0 -0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 2.9 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_2'>
+      <static>1</static>
+      <pose>-22 14 0 0 0 0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><pose>0 0 1.8 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.8 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.4 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_3'>
+      <static>1</static>
+      <pose>-10 20 0 0 0 -0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_4'>
+      <static>1</static>
+      <pose>-8 -22 0 0 0 0.1</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_5'>
+      <static>1</static>
+      <pose>12 -24 0 0 0 -0.7</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><pose>0 0 1.8 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.6</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.8 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.3 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_6'>
+      <static>1</static>
+      <pose>18 -18 0 0 0 0.5</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_7'>
+      <static>1</static>
+      <pose>24 -12 0 0 0 -0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_8'>
+      <static>1</static>
+      <pose>26 8 0 0 0 0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_9'>
+      <static>1</static>
+      <pose>12 24 0 0 0 -0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_10'>
+      <static>1</static>
+      <pose>-12 24 0 0 0 0.6</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.1 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_11'>
+      <static>1</static>
+      <pose>20 16 0 0 0 -0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_12'>
+      <static>1</static>
+      <pose>-16 -20 0 0 0 0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_13'>
+      <static>1</static>
+      <pose>8 -16 0 0 0 -0.8</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_14'>
+      <static>1</static>
+      <pose>-8 18 0 0 0 0.2</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_15'>
+      <static>1</static>
+      <pose>16 -8 0 0 0 -0.5</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.09</radius><length>3.0</length></cylinder></geometry><material><ambient>0.29 0.19 0.11 1</ambient><diffuse>0.37 0.25 0.15 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_16'>
+      <static>1</static>
+      <pose>-20 12 0 0 0 0.9</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><pose>0 0 1.6 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.2</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.6 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.1</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.0 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_17'>
+      <static>1</static>
+      <pose>6 20 0 0 0 -0.1</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><pose>0 0 1.4 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.08</radius><length>2.8</length></cylinder></geometry><material><ambient>0.28 0.18 0.10 1</ambient><diffuse>0.36 0.24 0.14 1</diffuse></material><pose>0 0 1.4 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>0.9</radius></sphere></geometry><material><ambient>0.08 0.44 0.08 1</ambient><diffuse>0.11 0.58 0.11 1</diffuse></material><pose>0 0 2.6 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_18'>
+      <static>1</static>
+      <pose>-24 -8 0 0 0 0.4</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><pose>0 0 1.7 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.11</radius><length>3.4</length></cylinder></geometry><material><ambient>0.32 0.22 0.13 1</ambient><diffuse>0.42 0.28 0.17 1</diffuse></material><pose>0 0 1.7 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.2</radius></sphere></geometry><material><ambient>0.09 0.46 0.09 1</ambient><diffuse>0.12 0.60 0.12 1</diffuse></material><pose>0 0 3.2 0 0 0</pose></visual>
+      </link>
+    </model>
+    <model name='tree_inner_19'>
+      <static>1</static>
+      <pose>8 -24 0 0 0 -0.9</pose>
+      <link name='link'>
+        <collision name='trunk_collision'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><pose>0 0 1.5 0 0 0</pose></collision>
+        <visual name='trunk_visual'><geometry><cylinder><radius>0.10</radius><length>3.0</length></cylinder></geometry><material><ambient>0.31 0.21 0.12 1</ambient><diffuse>0.39 0.26 0.16 1</diffuse></material><pose>0 0 1.5 0 0 0</pose></visual>
+        <visual name='canopy_visual'><geometry><sphere><radius>1.0</radius></sphere></geometry><material><ambient>0.09 0.45 0.09 1</ambient><diffuse>0.12 0.62 0.12 1</diffuse></material><pose>0 0 2.9 0 0 0</pose></visual>
+      </link>
+    </model>
+
+    <!-- Medium-density forest populations (~0.11 trees/m^2 across 80x80 arena) with a 16x16 central clearing -->
+    <population name='dense_forest_north'>
+      <model name='dense_tree_proto_north'>
+        <static>1</static>
+        <link name='link'>
+          <!-- Slender trunk collider -->
+          <collision name='trunk_collision'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <pose>0 0 2.5 0 0 0</pose>
+          </collision>
+          <visual name='trunk_visual'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <material>
+              <ambient>0.30 0.20 0.12 1</ambient>
+              <diffuse>0.40 0.28 0.16 1</diffuse>
+            </material>
+            <pose>0 0 2.5 0 0 0</pose>
+          </visual>
+          <!-- Larger canopy collider above trunk to let drone fly between trunks -->
+          <collision name='canopy_collision'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <pose>0 0 4.8 0 0 0</pose>
+          </collision>
+          <visual name='canopy_visual'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <material>
+              <ambient>0.09 0.45 0.09 1</ambient>
+              <diffuse>0.12 0.62 0.12 1</diffuse>
+            </material>
+            <pose>0 0 4.8 0 0 0</pose>
+          </visual>
+        </link>
+      </model>
+      <pose>0 23 0 0 0 0</pose>
+      <box>
+        <size>76 30 0.1</size>
+      </box>
+      <model_count>270</model_count>
+      <distribution>
+        <type>random</type>
+      </distribution>
+    </population>
+
+    <population name='dense_forest_south'>
+      <model name='dense_tree_proto_south'>
+        <static>1</static>
+        <link name='link'>
+          <!-- Slender trunk collider -->
+          <collision name='trunk_collision'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <pose>0 0 2.5 0 0 0</pose>
+          </collision>
+          <visual name='trunk_visual'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <material>
+              <ambient>0.30 0.20 0.12 1</ambient>
+              <diffuse>0.40 0.28 0.16 1</diffuse>
+            </material>
+            <pose>0 0 2.5 0 0 0</pose>
+          </visual>
+          <!-- Larger canopy collider above trunk to let drone fly between trunks -->
+          <collision name='canopy_collision'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <pose>0 0 4.8 0 0 0</pose>
+          </collision>
+          <visual name='canopy_visual'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <material>
+              <ambient>0.09 0.45 0.09 1</ambient>
+              <diffuse>0.12 0.62 0.12 1</diffuse>
+            </material>
+            <pose>0 0 4.8 0 0 0</pose>
+          </visual>
+        </link>
+      </model>
+      <pose>0 -23 0 0 0 0</pose>
+      <box>
+        <size>76 30 0.1</size>
+      </box>
+      <model_count>270</model_count>
+      <distribution>
+        <type>random</type>
+      </distribution>
+    </population>
+
+    <population name='dense_forest_west'>
+      <model name='dense_tree_proto_west'>
+        <static>1</static>
+        <link name='link'>
+          <!-- Slender trunk collider -->
+          <collision name='trunk_collision'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <pose>0 0 2.5 0 0 0</pose>
+          </collision>
+          <visual name='trunk_visual'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <material>
+              <ambient>0.30 0.20 0.12 1</ambient>
+              <diffuse>0.40 0.28 0.16 1</diffuse>
+            </material>
+            <pose>0 0 2.5 0 0 0</pose>
+          </visual>
+          <!-- Larger canopy collider above trunk to let drone fly between trunks -->
+          <collision name='canopy_collision'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <pose>0 0 4.8 0 0 0</pose>
+          </collision>
+          <visual name='canopy_visual'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <material>
+              <ambient>0.09 0.45 0.09 1</ambient>
+              <diffuse>0.12 0.62 0.12 1</diffuse>
+            </material>
+            <pose>0 0 4.8 0 0 0</pose>
+          </visual>
+        </link>
+      </model>
+      <pose>-23 0 0 0 0 0</pose>
+      <box>
+        <size>30 16 0.1</size>
+      </box>
+      <model_count>60</model_count>
+      <distribution>
+        <type>random</type>
+      </distribution>
+    </population>
+
+    <population name='dense_forest_east'>
+      <model name='dense_tree_proto_east'>
+        <static>1</static>
+        <link name='link'>
+          <!-- Slender trunk collider -->
+          <collision name='trunk_collision'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <pose>0 0 2.5 0 0 0</pose>
+          </collision>
+          <visual name='trunk_visual'>
+            <geometry>
+              <cylinder>
+                <radius>0.12</radius>
+                <length>5.0</length>
+              </cylinder>
+            </geometry>
+            <material>
+              <ambient>0.30 0.20 0.12 1</ambient>
+              <diffuse>0.40 0.28 0.16 1</diffuse>
+            </material>
+            <pose>0 0 2.5 0 0 0</pose>
+          </visual>
+          <!-- Larger canopy collider above trunk to let drone fly between trunks -->
+          <collision name='canopy_collision'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <pose>0 0 4.8 0 0 0</pose>
+          </collision>
+          <visual name='canopy_visual'>
+            <geometry>
+              <sphere>
+                <radius>1.6</radius>
+              </sphere>
+            </geometry>
+            <material>
+              <ambient>0.09 0.45 0.09 1</ambient>
+              <diffuse>0.12 0.62 0.12 1</diffuse>
+            </material>
+            <pose>0 0 4.8 0 0 0</pose>
+          </visual>
+        </link>
+      </model>
+      <pose>23 0 0 0 0 0</pose>
+      <box>
+        <size>30 16 0.1</size>
+      </box>
+      <model_count>60</model_count>
+      <distribution>
+        <type>random</type>
+      </distribution>
+    </population>
+
+  </world>
+</sdf>
